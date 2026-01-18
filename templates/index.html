@@ -263,13 +263,13 @@
             <form class="add-form" action="/add" method="POST">
                 <input type="text" name="task" placeholder="What needs to be done?" required>
                 <div class="form-row">
-                    <select name="priority">
+                    <select name="priority" id="priority">
                         <option value="">Priority</option>
-                        <option value="high">High</option>
-                        <option value="medium">Medium</option>
-                        <option value="low">Low</option>
+                        <option value="high">High (due tomorrow)</option>
+                        <option value="medium">Medium (due in 1 week)</option>
+                        <option value="low">Low (due in 1 month)</option>
                     </select>
-                    <input type="date" name="due" placeholder="Due date">
+                    <input type="date" name="due" id="due" placeholder="Due date">
                 </div>
                 <div class="form-row">
                     <input type="text" name="tags" placeholder="Tags (comma-separated)">
@@ -325,5 +325,29 @@
             {% endif %}
         </div>
     </div>
+
+    <script>
+        document.getElementById('priority').addEventListener('change', function() {
+            const dueInput = document.getElementById('due');
+            const today = new Date();
+            let dueDate = null;
+
+            switch(this.value) {
+                case 'high':
+                    dueDate = new Date(today.setDate(today.getDate() + 1));
+                    break;
+                case 'medium':
+                    dueDate = new Date(today.setDate(today.getDate() + 7));
+                    break;
+                case 'low':
+                    dueDate = new Date(today.setDate(today.getDate() + 30));
+                    break;
+            }
+
+            if (dueDate) {
+                dueInput.value = dueDate.toISOString().split('T')[0];
+            }
+        });
+    </script>
 </body>
 </html>
